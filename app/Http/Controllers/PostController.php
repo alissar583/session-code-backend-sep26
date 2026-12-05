@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use App\Services\CommentService;
 use Illuminate\Http\Request;
+use Spatie\Permission\Models\Role;
 
 class PostController extends Controller
 {
@@ -24,6 +25,7 @@ class PostController extends Controller
 
     public function storeComment(Post $post)
     {
+        Role::all();
         $this->commentService->store($post);
     }
     /**

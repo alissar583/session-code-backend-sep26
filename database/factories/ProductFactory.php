@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Product;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -17,9 +18,11 @@ class ProductFactory extends Factory
      */
     public function definition(): array
     {
+        // $user = User::find($user_id);
         return [
-            'name' => fake()->nullable(50)->name(),
-            'description' => fake()->nullable(50)->name()
+            'name' => fake()->name(),
+            'description' => fake()->paragraph(),
+            'user_id' => User::factory()
         ];
     }
 }

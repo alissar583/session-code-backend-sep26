@@ -45,4 +45,9 @@ class VidoeController extends Controller
     {
         //
     }
+
+     public function storeComment(Video $Video)
+    {
+        $this->commentService->store($video);
+    }
 }

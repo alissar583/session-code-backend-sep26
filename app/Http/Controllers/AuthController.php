@@ -16,8 +16,9 @@ class AuthController extends Controller
         // try {
         //     DB::beginTransaction();
             $user = User::query()->create($request->validated());
-            $token = $user->createToke("myapptoken")->plainTextToken;
+            $token = $user->createToken("myapptoken")->plainTextToken;
             // DB::commit();
+            
             return response()->json([
                 'message' => "registered succesfully",
                 "data" => [
@@ -26,7 +27,7 @@ class AuthController extends Controller
                 ]
             ]);
         // } catch (\Throwable $th) {
-        //     DB::rollBack();
+        //     // DB::rollBack();
         //     return response()->json([
         //         'message' => $th->getMessage()
         //     ], 400);
@@ -57,6 +58,7 @@ class AuthController extends Controller
     {
         return auth()->user();
     }
+
 
     public function logout()
     {

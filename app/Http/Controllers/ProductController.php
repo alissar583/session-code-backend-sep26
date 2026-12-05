@@ -44,7 +44,7 @@ class ProductController extends Controller
         // auth()->user()
         Gate::authorize('create', Product::class);
         // $service = new ProductService();
-        // $product = $this->productService->store($request->validated());
+        $product = $this->productService->store($request->validated());
 
 
         return response()->json([

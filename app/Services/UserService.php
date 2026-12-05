@@ -9,7 +9,7 @@ class UserService
 {
     public function index()
     {
-        $products =  Product::query()->get();
+        $products =  Product::query()->paginate();
         return $products;
     }
 

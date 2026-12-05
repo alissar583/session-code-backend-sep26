@@ -14,13 +14,13 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // User::query()->delete();
-        // User::query()->create([
+        // User::query()->first([
         //     'name' => "af",
         //     'email' => "af",
         //     'password' => "af",
         // ]);
 
 
-        User::factory()->count(5)->create();
+        User::factory()->count(20)->create();
     }
 }

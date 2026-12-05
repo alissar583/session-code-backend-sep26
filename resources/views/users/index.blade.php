@@ -1,30 +1,26 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Users') }}
-        </h2>
-    </x-slot>
-    <table class="table">
-        <thead>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">{{ __('messages.name')}}</th>
+            {{-- <th scope="col">Name EN</th> --}}
+            <th scope="col">Email</th>
+            <th scope="col">actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach ($users as $user)
             <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Email</th>
-                <th scope="col">actions</th>
+                {{-- <td>{{ $user->name }}</td> --}}
+                <td>{{ $user->name }}</td>
+                <td>{{ $user->email }}</td>
+
+
+
+
             </tr>
-        </thead>
-        <tbody>
-            @foreach ($users as $user)
-                <tr>
-                    <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
+        @endforeach
 
-
-
-
-                </tr>
-            @endforeach
-
-            {{-- @foreach ($users as $user)
+        {{-- @foreach ($users as $user)
                 <tr>
                     <td>{{ $user->name }}
                     </td>
@@ -39,6 +35,7 @@
                     </td>
                 </tr>
             @endforeach --}}
-        </tbody>
-    </table>
-</x-app-layout>
+    </tbody>
+</table>
+<div>
+    {{ $users->links() }}</div>

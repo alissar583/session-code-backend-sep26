@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Product;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +24,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('access_admin', function ($user) {
             return true;
         });
+
+        // Product::observe();
+
+        
     }
 
     /**

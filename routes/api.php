@@ -1,5 +1,6 @@
 <?php
 
+use App\Events\UserRegistered;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\PostController;
@@ -7,7 +8,11 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VidoeController;
 use App\Http\Middleware\CheckAccessCodeMiddleware;
+use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\SyncCourseWithStudentsRequest;
+use App\Http\Resources\ProductResource;
+use App\Http\Resources\UserResource;
+use App\Jobs\SendEmailJob;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\User;
@@ -15,7 +20,9 @@ use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Models\Role;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -97,7 +104,7 @@ Route::get('users/{id}/{category_id}', function ($id) {
         ]);
 });
 
-
+// Route::resource('users', [UserController::class]);
 Route::post('products', [ProductController::class, 'store'])->middleware('auth:sanctum');
 
 
@@ -117,6 +124,32 @@ Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
 
 
+Route::post('products', function (Request $request) {
+    User::create([
+        "name" => "faf",
+        "email" => "faf",
+        "password" => "faf",
+    ]);
+    Product::create([
+        'name' => [
+            "en" => $request->name_en,
+            "ar" => $request->name_ar,
+        ],
+        'description' => $request->description,
+        'user_id' => 1
+    ]);
+});
+
+Route::post(
+    'products/{product}',
+    function (StoreProductRequest $request, Product $product) {
+        // Gate::authorize('update', $product);
+        // allows / denies 
+        $product->update([
+            'name' => "Afda"
+        ]);
+    }
+);
 
 // Route::prefix('')->controller(ReviewController::class)->group(function () {
 //     Route::post('books/{book}/reviews', 'store');
@@ -220,7 +253,13 @@ Route::post("orders", function () {
 });
 
 
-
+Route::get('products', function () {
+    $products = Product::query()->get();
+    // foreach($products as $product){
+    //     return $product->name;
+    // }
+    return ProductResource::collection($products);
+});
 // Route::get('')
 
 
@@ -241,4 +280,52 @@ Route::post('courses/{id}/students', function ($id, SyncCourseWithStudentsReques
     // return $request->validated();
     $course = Course::find($id);
     $course->students()->attach($request->students);
+});
+Route::get('users', function () {
+    $users = User::query()->get();
+
+    return UserResource::collection($users);
+});
+
+Route::get('users-by-age', function () {
+    $users = User::query()->get();
+
+    return UserResource::collection($users);
+});
+
+
+Route::get('products', function () {
+    $products = Product::all();
+    $product = Product::find(3);
+
+    return ProductResource::make($product);
+});
+
+
+Route::post('products', function () {
+    $product =  Product::create([
+        'name' => "Adsf",
+        "description" => "sfd",
+        'user_id' => 1
+    ]);
+    Log::info('new product created', ['id' => $product->id]);
+});
+
+
+
+
+Route::get('products', function () {
+
+    // test222();
+    // return add_two_numbers(4, 5);
+    $products = Product::query()->get();
+    return ProductResource::collection($products);
+});
+
+
+Route::get('test',function(){
+
+    // UserRegistered::dispatch();
+    SendEmailJob::dispatch();
+
 });
