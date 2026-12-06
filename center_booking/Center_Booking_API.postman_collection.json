@@ -1,0 +1,758 @@
+{
+  "info": {
+    "name": "Center Booking API",
+    "description": "Customer REST API with saved request and response examples. Register or log in, then set the token collection variable before sending protected requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "description": "Token returned by Register customer or Login customer."
+    },
+    {
+      "key": "center_id",
+      "value": "",
+      "description": "ID returned by List active centers."
+    },
+    {
+      "key": "space_id",
+      "value": "",
+      "description": "ID returned by Spaces in center or Search available spaces."
+    },
+    {
+      "key": "booking_date",
+      "value": "",
+      "description": "A future date in YYYY-MM-DD format."
+    },
+    {
+      "key": "booking_id",
+      "value": "",
+      "description": "ID returned by Create booking."
+    }
+  ],
+  "item": [
+    {
+      "name": "Register customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"customer@example.com\",\n  \"password\": \"Password123\",\n  \"password_confirmation\": \"Password123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Customer\",\n  \"email\": \"customer@example.com\",\n  \"password\": \"Password123\",\n  \"password_confirmation\": \"Password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Customer registered successfully.\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Test Customer\",\n    \"email\": \"customer@example.com\",\n    \"phone_number\": null,\n    \"address\": null,\n    \"type\": \"customer\",\n    \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"customer\": {\n      \"id\": 1,\n      \"user_id\": 1,\n      \"date_of_birth\": null,\n      \"gender\": null,\n      \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n    }\n  },\n  \"token\": \"1|example-customer-token\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Login customer",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"customer@example.com\",\n  \"password\": \"Password123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\",\n  \"password\": \"Password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Login successful.\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Test Customer\",\n    \"email\": \"customer@example.com\",\n    \"phone_number\": null,\n    \"address\": null,\n    \"type\": \"customer\",\n    \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"customer\": {\n      \"id\": 1,\n      \"user_id\": 1,\n      \"date_of_birth\": null,\n      \"gender\": null,\n      \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n    }\n  },\n  \"token\": \"1|example-customer-token\"\n}"
+        },
+        {
+          "name": "401 Invalid credentials",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"customer@example.com\",\n  \"password\": \"wrong-password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Invalid email or password.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Current customer",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/user"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/user"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Test Customer\",\n    \"email\": \"customer@example.com\",\n    \"phone_number\": null,\n    \"address\": null,\n    \"type\": \"customer\",\n    \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"customer\": {\n      \"id\": 1,\n      \"user_id\": 1,\n      \"date_of_birth\": null,\n      \"gender\": null,\n      \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "List active centers",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/centers"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/centers"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Centers retrieved successfully.\",\n  \"centers\": [\n    {\n      \"id\": 1,\n      \"name\": \"Central Work Hub\",\n      \"description\": \"Meeting rooms and shared workspaces.\",\n      \"address\": \"12 Main Street\",\n      \"city\": \"Damascus\",\n      \"country\": \"Syria\",\n      \"latitude\": null,\n      \"longitude\": null,\n      \"contact_number\": \"0999999999\",\n      \"status\": \"Active\",\n      \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"spaces_count\": 1\n    }\n  ]\n}"
+        },
+        {
+          "name": "401 Missing token",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/centers",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "status": "Unauthorized",
+          "code": 401,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Unauthenticated.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Center details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/centers/{{center_id}}"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/centers/1"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Center details retrieved successfully.\",\n  \"center\": {\n    \"id\": 1,\n    \"name\": \"Central Work Hub\",\n    \"description\": \"Meeting rooms and shared workspaces.\",\n    \"address\": \"12 Main Street\",\n    \"city\": \"Damascus\",\n    \"country\": \"Syria\",\n    \"latitude\": null,\n    \"longitude\": null,\n    \"contact_number\": \"0999999999\",\n    \"status\": \"Active\",\n    \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"spaces\": [\n      {\n        \"id\": 1,\n        \"center_id\": 1,\n        \"name\": \"Meeting Room A\",\n        \"description\": \"A meeting room for small groups.\",\n        \"type\": \"Meeting Room\",\n        \"maximum_capacity\": 8,\n        \"hourly_price\": \"40.00\",\n        \"status\": \"Available\",\n        \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n        \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n      }\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Spaces in center",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/centers/{{center_id}}/spaces"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/centers/1/spaces"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Spaces retrieved successfully.\",\n  \"spaces\": [\n    {\n      \"id\": 1,\n      \"center_id\": 1,\n      \"name\": \"Meeting Room A\",\n      \"description\": \"A meeting room for small groups.\",\n      \"type\": \"Meeting Room\",\n      \"maximum_capacity\": 8,\n      \"hourly_price\": \"40.00\",\n      \"status\": \"Available\",\n      \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Space details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/spaces/{{space_id}}"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/spaces/1"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Space details retrieved successfully.\",\n  \"space\": {\n    \"id\": 1,\n    \"center_id\": 1,\n    \"name\": \"Meeting Room A\",\n    \"description\": \"A meeting room for small groups.\",\n    \"type\": \"Meeting Room\",\n    \"maximum_capacity\": 8,\n    \"hourly_price\": \"40.00\",\n    \"status\": \"Available\",\n    \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"center\": {\n      \"id\": 1,\n      \"name\": \"Central Work Hub\",\n      \"description\": \"Meeting rooms and shared workspaces.\",\n      \"address\": \"12 Main Street\",\n      \"city\": \"Damascus\",\n      \"country\": \"Syria\",\n      \"latitude\": null,\n      \"longitude\": null,\n      \"contact_number\": \"0999999999\",\n      \"status\": \"Active\",\n      \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Search available spaces",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/spaces/available?booking_date={{booking_date}}&start_time=10%3A00&end_time=12%3A00&number_of_people=4"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/spaces/available?booking_date=2030-06-01&start_time=10%3A00&end_time=12%3A00&number_of_people=4"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Available spaces retrieved successfully.\",\n  \"spaces\": [\n    {\n      \"id\": 1,\n      \"center_id\": 1,\n      \"name\": \"Meeting Room A\",\n      \"description\": \"A meeting room for small groups.\",\n      \"type\": \"Meeting Room\",\n      \"maximum_capacity\": 8,\n      \"hourly_price\": \"40.00\",\n      \"status\": \"Available\",\n      \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"center\": {\n        \"id\": 1,\n        \"name\": \"Central Work Hub\",\n        \"description\": \"Meeting rooms and shared workspaces.\",\n        \"address\": \"12 Main Street\",\n        \"city\": \"Damascus\",\n        \"country\": \"Syria\",\n        \"latitude\": null,\n        \"longitude\": null,\n        \"contact_number\": \"0999999999\",\n        \"status\": \"Active\",\n        \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n        \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n      }\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Create booking",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/bookings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"space_id\": {{space_id}},\n  \"booking_date\": \"{{booking_date}}\",\n  \"start_time\": \"10:00\",\n  \"end_time\": \"12:00\",\n  \"number_of_people\": 4\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"space_id\": 1,\n  \"booking_date\": \"2030-06-01\",\n  \"start_time\": \"10:00\",\n  \"end_time\": \"12:00\",\n  \"number_of_people\": 4\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Booking created successfully and is pending approval.\",\n  \"booking\": {\n    \"id\": 1,\n    \"customer_id\": 1,\n    \"space_id\": 1,\n    \"booking_date\": \"2030-06-01T00:00:00.000000Z\",\n    \"start_time\": \"10:00:00\",\n    \"end_time\": \"12:00:00\",\n    \"number_of_people\": 4,\n    \"total_price\": \"80.00\",\n    \"status\": \"Pending\",\n    \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"space\": {\n      \"id\": 1,\n      \"center_id\": 1,\n      \"name\": \"Meeting Room A\",\n      \"description\": \"A meeting room for small groups.\",\n      \"type\": \"Meeting Room\",\n      \"maximum_capacity\": 8,\n      \"hourly_price\": \"40.00\",\n      \"status\": \"Available\",\n      \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"center\": {\n        \"id\": 1,\n        \"name\": \"Central Work Hub\",\n        \"description\": \"Meeting rooms and shared workspaces.\",\n        \"address\": \"12 Main Street\",\n        \"city\": \"Damascus\",\n        \"country\": \"Syria\",\n        \"latitude\": null,\n        \"longitude\": null,\n        \"contact_number\": \"0999999999\",\n        \"status\": \"Active\",\n        \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n        \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n      }\n    }\n  }\n}"
+        },
+        {
+          "name": "422 Capacity exceeded",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"space_id\": 1,\n  \"booking_date\": \"2030-06-01\",\n  \"start_time\": \"10:00\",\n  \"end_time\": \"12:00\",\n  \"number_of_people\": 9\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"The number of people exceeds the space capacity.\",\n  \"errors\": {\n    \"number_of_people\": [\n      \"The number of people exceeds the space capacity.\"\n    ]\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "My bookings",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/bookings"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/bookings"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Customer bookings retrieved successfully.\",\n  \"bookings\": {\n    \"current_page\": 1,\n    \"data\": [\n      {\n        \"id\": 1,\n        \"customer_id\": 1,\n        \"space_id\": 1,\n        \"booking_date\": \"2030-06-01T00:00:00.000000Z\",\n        \"start_time\": \"10:00:00\",\n        \"end_time\": \"12:00:00\",\n        \"number_of_people\": 4,\n        \"total_price\": \"80.00\",\n        \"status\": \"Pending\",\n        \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n        \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n        \"space\": {\n          \"id\": 1,\n          \"center_id\": 1,\n          \"name\": \"Meeting Room A\",\n          \"description\": \"A meeting room for small groups.\",\n          \"type\": \"Meeting Room\",\n          \"maximum_capacity\": 8,\n          \"hourly_price\": \"40.00\",\n          \"status\": \"Available\",\n          \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n          \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n          \"center\": {\n            \"id\": 1,\n            \"name\": \"Central Work Hub\",\n            \"description\": \"Meeting rooms and shared workspaces.\",\n            \"address\": \"12 Main Street\",\n            \"city\": \"Damascus\",\n            \"country\": \"Syria\",\n            \"latitude\": null,\n            \"longitude\": null,\n            \"contact_number\": \"0999999999\",\n            \"status\": \"Active\",\n            \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n            \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n          }\n        }\n      }\n    ],\n    \"first_page_url\": \"http://localhost:8000/api/bookings?page=1\",\n    \"from\": 1,\n    \"last_page\": 1,\n    \"last_page_url\": \"http://localhost:8000/api/bookings?page=1\",\n    \"links\": [\n      {\n        \"url\": null,\n        \"label\": \"&laquo; Previous\",\n        \"page\": null,\n        \"active\": false\n      },\n      {\n        \"url\": \"http://localhost:8000/api/bookings?page=1\",\n        \"label\": \"1\",\n        \"page\": 1,\n        \"active\": true\n      },\n      {\n        \"url\": null,\n        \"label\": \"Next &raquo;\",\n        \"page\": null,\n        \"active\": false\n      }\n    ],\n    \"next_page_url\": null,\n    \"path\": \"http://localhost:8000/api/bookings\",\n    \"per_page\": 10,\n    \"prev_page_url\": null,\n    \"to\": 1,\n    \"total\": 1\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Booking details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/bookings/{{booking_id}}"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/bookings/1"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Booking details retrieved successfully.\",\n  \"booking\": {\n    \"id\": 1,\n    \"customer_id\": 1,\n    \"space_id\": 1,\n    \"booking_date\": \"2030-06-01T00:00:00.000000Z\",\n    \"start_time\": \"10:00:00\",\n    \"end_time\": \"12:00:00\",\n    \"number_of_people\": 4,\n    \"total_price\": \"80.00\",\n    \"status\": \"Pending\",\n    \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"space\": {\n      \"id\": 1,\n      \"center_id\": 1,\n      \"name\": \"Meeting Room A\",\n      \"description\": \"A meeting room for small groups.\",\n      \"type\": \"Meeting Room\",\n      \"maximum_capacity\": 8,\n      \"hourly_price\": \"40.00\",\n      \"status\": \"Available\",\n      \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"updated_at\": \"2026-12-06T10:00:00.000000Z\",\n      \"center\": {\n        \"id\": 1,\n        \"name\": \"Central Work Hub\",\n        \"description\": \"Meeting rooms and shared workspaces.\",\n        \"address\": \"12 Main Street\",\n        \"city\": \"Damascus\",\n        \"country\": \"Syria\",\n        \"latitude\": null,\n        \"longitude\": null,\n        \"contact_number\": \"0999999999\",\n        \"status\": \"Active\",\n        \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n        \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n      }\n    }\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "Cancel booking",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/bookings/{{booking_id}}/cancel"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/bookings/1/cancel"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Booking cancelled successfully.\",\n  \"booking\": {\n    \"id\": 1,\n    \"customer_id\": 1,\n    \"space_id\": 1,\n    \"booking_date\": \"2030-06-01T00:00:00.000000Z\",\n    \"start_time\": \"10:00:00\",\n    \"end_time\": \"12:00:00\",\n    \"number_of_people\": 4,\n    \"total_price\": \"80.00\",\n    \"status\": \"Cancelled\",\n    \"created_at\": \"2026-12-06T10:00:00.000000Z\",\n    \"updated_at\": \"2026-12-06T10:00:00.000000Z\"\n  }\n}"
+        },
+        {
+          "name": "422 Booking already cancelled",
+          "originalRequest": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/bookings/1/cancel"
+          },
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Only pending or confirmed bookings can be cancelled.\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/logout"
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "http://localhost:8000/api/logout"
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Logout successful.\"\n}"
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  }
+}
