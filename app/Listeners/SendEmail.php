@@ -23,5 +23,6 @@ class SendEmail
     public function handle(UserRegistered $event): void
     {
         Log::info("test");
+        // $event->data;
     }
 }

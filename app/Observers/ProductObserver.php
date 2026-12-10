@@ -12,7 +12,8 @@ class ProductObserver
      */
     public function created(Product $product): void
     {
-        // Log::info('new product created', ['id' => $product->id]);
+        // Wallet::create();
+        Log::info('new product created', ['id' => $product->id]);
     }
 
     /**

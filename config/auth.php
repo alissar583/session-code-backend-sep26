@@ -42,10 +42,10 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
-        'api' => [
+        'customer' => [
             'driver' => 'sanctum',
-            'provider' => 'users',
-        ],
+            'provider' => 'customers',
+        ]
     ],
 
     /*
@@ -69,6 +69,10 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+        'customers' => [
+            'driver' => 'eloquent',
+            'model' => Customer::class,
         ],
 
         // 'users' => [

@@ -20,7 +20,7 @@ class WebAuthContoller extends Controller
         ]);
 
         // auth()->login($user);
-        Auth::login($user);
+        Auth::guard('customer')->login($user);
 
         return redirect()->route('users.index');
     }
@@ -38,7 +38,7 @@ class WebAuthContoller extends Controller
     public function login(LoginRequest $request)
     {
         $credentials = $request->only('email', 'password');
-        if (Auth::attempt($credentials)) {
+        if (Auth::guard('customer')->attempt($credentials)) {
             // $request->session()->regenerate();
             return redirect()->route('users.index');
         }

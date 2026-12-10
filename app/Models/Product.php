@@ -11,17 +11,20 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Policies\ProductPolicy;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
 #[Fillable(['name', 'description', 'uid', 'user_id'])]
 // #[UsePolicy(ProductPolicy::class)]
-#[Translatable('name', 'description')]
+// #[Translatable('name', 'description')]
 #[ObservedBy(ProductObserver::class)]
 
-class Product extends Model
+class Product extends Model implements HasMedia
+
 {
-    use HasFactory,HasTranslations;
+    use HasFactory,InteractsWithMedia;
 // Car
     protected $fillable = [
         'name',

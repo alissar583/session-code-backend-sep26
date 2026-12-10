@@ -22,6 +22,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Route;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 
 Route::get('/user', function (Request $request) {
@@ -308,24 +309,72 @@ Route::post('products', function () {
         "description" => "sfd",
         'user_id' => 1
     ]);
-    Log::info('new product created', ['id' => $product->id]);
+    // Log::info('new product created', ['id' => $product->id]);
 });
-
-
-
-
 Route::get('products', function () {
 
     // test222();
     // return add_two_numbers(4, 5);
     $products = Product::query()->get();
     return ProductResource::collection($products);
+})->middleware(['auth:customer', 'permission:view all products']);
+
+
+
+Route::get('test', function () {
+
+    // event(UserRegistered::class)
+    UserRegistered::dispatch("test");
+    // User::dispatch();
+
+});
+
+//create role
+Route::post('create-role', function (Request $request) {
+    $role = Role::create([
+        'name' => $request->name,
+        'guard_name' => 'web'
+    ]);
+    return response()->json([
+        'message' => "role created succesfully",
+        'role' => $role
+    ]);
+});
+
+//assign permission to role 
+Route::post('assign-permissions/{role}', function (Request $request,  Role $role) {
+
+    $data = $request->validate([
+        'permissions' => 'required|array',
+        'permission.*' => 'required|string|exists:permissions,name'
+    ]);
+
+
+    $role->givePermissionTo($data);
+    return response()->json(
+        [
+            'message' => "permission assigned to the role successfully",
+            'role' => $role->name,
+            'permission' => $data
+        ]
+    );
+});
+
+Route::post('users/{user}', function (User $user, Request $request) {
+    $data = $request->validate([
+        "role" => ['required', 'string', 'exists:roles,name'],
+
+    ]);
+
+    $user->assignRole($data['role']);
 });
 
 
-Route::get('test',function(){
+Route::post('products', function (Request $request) {
+    $product = Product::find(62);
+    $product->addMediaFromRequest('image')->toMediaCollection('images');
+    // return Product::find(62)->getMedia('images');/
 
-    // UserRegistered::dispatch();
-    SendEmailJob::dispatch();
-
+    $products = Product::with('media')->get();
+    return ProductResource::collection($products);
 });

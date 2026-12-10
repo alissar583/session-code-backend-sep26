@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @section('content')
-    <form action="{{ route('users.store') }}" method="POST">
+    <form action="{{ route('users.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <label>name en</label>
-        <input type="text" name="name[en]">
+        <input type="file" name="image">
 
         <label>password</label>
         <input type="password" name= "password">
